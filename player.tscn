@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dry2v6458q0fg"]
+
+[ext_resource type="PackedScene" uid="uid://dxe0emwelcilo" path="res://player/T-Pose.fbx" id="1_b26j0"]
+[ext_resource type="PackedScene" uid="uid://doeiww3b83" path="res://player/pistola.blend" id="2_n7ghd"]
+[ext_resource type="AnimationLibrary" uid="uid://r1tlfes7x2rk" path="res://player/Crouched Walking.fbx" id="3_nvl01"]
+[ext_resource type="AnimationLibrary" uid="uid://be0irp2ds7vw0" path="res://player/Crouching Idle.fbx" id="4_ivps1"]
+[ext_resource type="AnimationLibrary" uid="uid://b2spjpx0nokeh" path="res://player/Dying.fbx" id="5_urp6f"]
+[ext_resource type="AnimationLibrary" uid="uid://db6e0ubakraru" path="res://player/Idle.fbx" id="6_bwjto"]
+[ext_resource type="AnimationLibrary" uid="uid://bixw5w0o4gkkm" path="res://player/Pistol Idle.fbx" id="7_606se"]
+[ext_resource type="AnimationLibrary" uid="uid://ga3lgapcy2ks" path="res://player/Pistol Walk.fbx" id="8_u1c27"]
+[ext_resource type="AnimationLibrary" uid="uid://dnubix8d874s7" path="res://player/Walking.fbx" id="9_op7ga"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vu3ll"]
+radius = 0.7104492
+height = 1.4208984
+
+[node name="player" type="CharacterBody3D" unique_id=1030031460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07451725, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=718835735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6036377, 0.13230681)
+shape = SubResource("CapsuleShape3D_vu3ll")
+
+[node name="T-Pose" parent="." unique_id=471681211 instance=ExtResource("1_b26j0")]
+
+[node name="Skeleton3D" parent="T-Pose" index="1" unique_id=816404517]
+bones/0/position = Vector3(0.00030114176, 0.65219027, -0.005471391)
+bones/0/rotation = Quaternion(-0.019469475, -0.13612527, -0.009226786, 0.99045736)
+bones/1/rotation = Quaternion(-0.020954512, 0.023844505, -0.0019549816, 0.99949414)
+bones/2/rotation = Quaternion(0.011083681, 0.020274462, -0.002376793, 0.9997303)
+bones/3/rotation = Quaternion(0.010682842, 0.020484574, -0.00261737, 0.9997297)
+bones/4/rotation = Quaternion(0.044578586, -0.0020044746, 0.033971228, 0.9984261)
+bones/5/rotation = Quaternion(0.20618883, 0.04893822, 0.027472284, 0.9769015)
+bones/7/rotation = Quaternion(-0.62766206, -0.37729883, 0.5494985, -0.40216592)
+bones/8/rotation = Quaternion(0.09514165, 0.16231617, 0.572517, 0.7980137)
+bones/9/rotation = Quaternion(0.021569362, 0.0075641554, 0.21299271, 0.97678643)
+bones/10/rotation = Quaternion(0.02551505, -0.7610969, 0.08805829, 0.6421264)
+bones/11/rotation = Quaternion(0.36161673, -0.008633379, -0.083274625, 0.92856026)
+bones/12/rotation = Quaternion(0.4216661, -0.084709324, 0.11676238, 0.8952031)
+bones/13/rotation = Quaternion(-0.16069382, 0.088655286, -0.12466251, 0.97507805)
+bones/15/rotation = Quaternion(0.5535089, -0.3658166, 0.6862075, 0.298204)
+bones/16/rotation = Quaternion(0.0011352982, -0.2502354, -0.7255635, 0.6410449)
+bones/17/rotation = Quaternion(0.019094108, -0.007546406, -0.18603995, 0.9823277)
+bones/18/rotation = Quaternion(-0.09108685, 0.4174492, 0.14794794, 0.8919366)
+bones/19/rotation = Quaternion(0.5267036, 0.0022585317, 0.11841375, 0.84175795)
+bones/20/rotation = Quaternion(0.5917895, 0.081974976, 0.003625688, 0.80190533)
+bones/21/rotation = Quaternion(0.21919508, 0.07036625, 0.04598187, 0.9720534)
+bones/23/rotation = Quaternion(0.21391629, 0.17513311, 0.9601046, -0.042042147)
+bones/24/rotation = Quaternion(-0.29681537, -0.03930437, 0.10127563, 0.9487356)
+bones/25/rotation = Quaternion(0.51095694, -0.20818724, -0.03716249, 0.83318675)
+bones/26/rotation = Quaternion(0.3212694, -0.004418114, 0.0014988988, 0.94697636)
+bones/28/rotation = Quaternion(-0.20296215, 0.14406787, 0.96819264, 0.025571026)
+bones/29/rotation = Quaternion(-0.30547652, 0.017262947, -0.096898176, 0.9470992)
+bones/30/rotation = Quaternion(0.54468715, 0.20844057, 0.04732792, 0.810943)
+bones/31/rotation = Quaternion(0.31954262, 0.007961515, -0.0026845858, 0.94753474)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="T-Pose/Skeleton3D" index="1" unique_id=400794492]
+
+[node name="pistola" parent="T-Pose/Skeleton3D/BoneAttachment3D" unique_id=365497117 instance=ExtResource("2_n7ghd")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.042078637, 0.898085, 0.42492145)
+
+[node name="AnimationPlayer" parent="T-Pose" index="2" unique_id=916890559]
+"libraries/Crouched Walking" = ExtResource("3_nvl01")
+"libraries/Crouching Idle" = ExtResource("4_ivps1")
+libraries/Dying = ExtResource("5_urp6f")
+libraries/Idle = ExtResource("6_bwjto")
+"libraries/Pistol Idle" = ExtResource("7_606se")
+"libraries/Pistol Walk" = ExtResource("8_u1c27")
+libraries/Walking = ExtResource("9_op7ga")
+
+[editable path="T-Pose"]

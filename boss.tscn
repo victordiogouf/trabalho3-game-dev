@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cu8gdeh5lxhm"]
+
+[ext_resource type="PackedScene" uid="uid://tnjyu0y1ewq2" path="res://boss/T-Pose.fbx" id="1_o1i15"]
+[ext_resource type="PackedScene" uid="uid://bm7tog08fi8t2" path="res://boss/escopeta.blend" id="2_kvofc"]
+[ext_resource type="AnimationLibrary" uid="uid://dli53ncelas8a" path="res://boss/Mutant Dying.fbx" id="2_we8h1"]
+[ext_resource type="AnimationLibrary" uid="uid://ccj16cec4nn68" path="res://boss/Standing Idle Looking Ver. 1.fbx" id="3_kvofc"]
+[ext_resource type="AnimationLibrary" uid="uid://cfh4sdcjjlmu2" path="res://boss/Walking.fbx" id="4_ef0k6"]
+[ext_resource type="AnimationLibrary" uid="uid://btlehp5at047t" path="res://boss/Zombie Idle.fbx" id="5_ry61v"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vu3ll"]
+height = 1.3148193
+
+[node name="boss" type="CharacterBody3D" unique_id=1735615875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3919271, 0.090946674, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2075038584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49619627, 0)
+shape = SubResource("CapsuleShape3D_vu3ll")
+
+[node name="T-Pose" parent="." unique_id=531352051 instance=ExtResource("1_o1i15")]
+
+[node name="Skeleton3D" parent="T-Pose" index="1" unique_id=465250966]
+bones/0/position = Vector3(0.001091653, 0.6264211, -0.016012743)
+bones/0/rotation = Quaternion(0.102076285, -0.17072368, -0.0050201574, 0.98000443)
+bones/1/rotation = Quaternion(-0.004573997, -0.005271382, 0.011638922, 0.9999079)
+bones/2/rotation = Quaternion(0.07189406, -0.0102960225, 0.0044865254, 0.997349)
+bones/3/rotation = Quaternion(0.07199022, -0.009797345, 0.0039742445, 0.9973493)
+bones/4/rotation = Quaternion(-0.022881366, 0.032160334, -0.01979991, 0.99902457)
+bones/5/rotation = Quaternion(-0.20184292, 0.13835311, -0.023118649, 0.9693211)
+bones/7/rotation = Quaternion(-0.50545037, -0.49090356, 0.5576406, -0.43882856)
+bones/8/rotation = Quaternion(0.46668997, 0.05614192, 0.18825369, 0.8623279)
+bones/9/rotation = Quaternion(-0.016930135, 0.0006589888, 0.65299845, 0.7571697)
+bones/10/rotation = Quaternion(-0.16911173, 0.17594492, -0.015439218, 0.96964234)
+bones/11/rotation = Quaternion(0.23026699, -0.013406448, -0.025391906, 0.9727038)
+bones/12/rotation = Quaternion(0.15272412, -0.048983295, 0.18482132, 0.9695963)
+bones/13/rotation = Quaternion(0.20429075, -0.07287508, -0.09692697, 0.9713701)
+bones/15/rotation = Quaternion(0.56259954, -0.4515956, 0.5053602, 0.47344923)
+bones/16/rotation = Quaternion(0.5298412, -0.004858054, -0.21811059, 0.81955636)
+bones/17/rotation = Quaternion(-0.025091479, -0.0004311907, -0.7094884, 0.7042702)
+bones/18/rotation = Quaternion(-0.020297239, -0.22942474, 0.04727958, 0.9719655)
+bones/19/rotation = Quaternion(0.23059836, 0.008910834, 0.022269346, 0.97275335)
+bones/20/rotation = Quaternion(0.31671885, 0.054088987, -0.19108064, 0.9274977)
+bones/21/rotation = Quaternion(-0.04888787, -0.023074487, 0.016470948, 0.99840194)
+bones/23/rotation = Quaternion(0.1549965, 0.35301965, 0.9083039, -0.16228741)
+bones/24/rotation = Quaternion(-0.30312878, -0.065220736, 0.020427352, 0.9504956)
+bones/25/rotation = Quaternion(0.42050016, -0.21594198, -0.047640122, 0.87993145)
+bones/26/rotation = Quaternion(0.32725298, -0.018065464, 0.00625913, 0.94474334)
+bones/28/rotation = Quaternion(-0.14620744, 0.33912414, 0.9249399, 0.09002547)
+bones/29/rotation = Quaternion(-0.3912288, 0.07419614, -0.0005421612, 0.9172975)
+bones/30/rotation = Quaternion(0.5303525, 0.19514017, 0.034298837, 0.8242998)
+bones/31/rotation = Quaternion(0.32199758, 0.02929334, -0.0099601, 0.9462349)
+
+[node name="escopeta" parent="T-Pose/Skeleton3D" index="1" unique_id=822099338 instance=ExtResource("2_kvofc")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.28222752, 0.75366455, 0.41473302)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="T-Pose/Skeleton3D" index="2" unique_id=702578503]
+transform = Transform3D(0.595857, -0.091629796, 0.7978461, 0.76167524, -0.25043657, -0.59760517, 0.25456843, 0.96378684, -0.07943227, -0.1510295, 0.7248931, 0.17125586)
+bone_name = "mixamorig_RightHand"
+bone_idx = 18
+
+[node name="BoneAttachment3D3" type="BoneAttachment3D" parent="T-Pose/Skeleton3D" index="3" unique_id=1958389796]
+transform = Transform3D(0.595857, -0.091629796, 0.7978461, 0.76167524, -0.25043657, -0.59760517, 0.25456843, 0.96378684, -0.07943227, -0.1510295, 0.7248931, 0.17125586)
+bone_name = "mixamorig_RightHand"
+bone_idx = 18
+
+[node name="escopeta" parent="T-Pose/Skeleton3D/BoneAttachment3D3" unique_id=421749201 instance=ExtResource("2_kvofc")]
+transform = Transform3D(-0.60436493, 0.760285, -0.23813692, 0.06332347, -0.25211534, -0.96562296, -0.7941867, -0.5986678, 0.104225606, 0.14440775, 0.27519053, 0.025795251)
+
+[node name="AnimationPlayer" parent="T-Pose" index="2" unique_id=1396603994]
+"libraries/Mutant Dying" = ExtResource("2_we8h1")
+"libraries/Standing Idle Looking Ver. 1" = ExtResource("3_kvofc")
+libraries/Walking = ExtResource("4_ef0k6")
+"libraries/Zombie Idle" = ExtResource("5_ry61v")
+
+[editable path="T-Pose"]

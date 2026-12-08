@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://1jslwoupsthr"]
+
+[ext_resource type="PackedScene" uid="uid://ctxxsecuoxykm" path="res://inimigo/T-Pose.fbx" id="1_030df"]
+[ext_resource type="PackedScene" uid="uid://c86g20enbusrv" path="res://inimigo/fuzil.blend" id="2_o83ti"]
+[ext_resource type="AnimationLibrary" uid="uid://c2sxgkyy4parh" path="res://inimigo/Dying.fbx" id="3_5cs1f"]
+[ext_resource type="AnimationLibrary" uid="uid://1yu8xjaue4ib" path="res://inimigo/Rifle Aiming Idle.fbx" id="4_ekwcj"]
+[ext_resource type="AnimationLibrary" uid="uid://du3glcucssww1" path="res://inimigo/Walking Backwards.fbx" id="5_eewpo"]
+[ext_resource type="AnimationLibrary" uid="uid://dk2hueug14ygm" path="res://inimigo/Walking Left Turn.fbx" id="6_3af6e"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vu3ll"]
+radius = 0.6850586
+height = 1.4641113
+
+[node name="inimigo" type="CharacterBody3D" unique_id=1573350621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.022400081, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1313252742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6751133, 0)
+shape = SubResource("CapsuleShape3D_vu3ll")
+
+[node name="T-Pose" parent="." unique_id=824460000 instance=ExtResource("1_030df")]
+
+[node name="Skeleton3D" parent="T-Pose" index="1" unique_id=1687165323]
+bones/0/position = Vector3(0.00033550663, 0.6716301, -0.0033236735)
+bones/0/rotation = Quaternion(-0.11055368, -0.33982626, -0.028941141, 0.93351936)
+bones/1/rotation = Quaternion(0.03637066, -0.000929367, 0.00025298336, 0.9993379)
+bones/2/rotation = Quaternion(0.14274932, 0.00031198407, -0.0065975464, 0.98973686)
+bones/3/rotation = Quaternion(0.14275323, -0.0003095482, -0.006513002, 0.98973686)
+bones/4/rotation = Quaternion(0.037022155, 0.06492481, 0.009677669, 0.99715626)
+bones/5/rotation = Quaternion(-0.040135227, 0.19219725, 0.09014376, 0.97638285)
+bones/7/rotation = Quaternion(-0.30417252, -0.31627005, 0.5968535, -0.6717278)
+bones/8/rotation = Quaternion(0.48104045, -0.24082235, 0.21561038, 0.8149337)
+bones/9/rotation = Quaternion(-0.015392277, 0.0015919076, 0.5369847, 0.84345007)
+bones/10/rotation = Quaternion(-0.12597468, -0.82764, -0.25046593, 0.48621953)
+bones/11/rotation = Quaternion(0.3158635, -0.013001293, -0.022921713, 0.94843864)
+bones/12/rotation = Quaternion(0.58716977, -0.053325843, 0.048485097, 0.80624884)
+bones/13/rotation = Quaternion(0.05648841, -0.01216838, -0.11539134, 0.99163795)
+bones/15/rotation = Quaternion(0.203017, -0.38560012, 0.64667714, 0.62602353)
+bones/16/rotation = Quaternion(0.5213179, -0.14169165, -0.54221314, 0.6435496)
+bones/17/rotation = Quaternion(-0.018901033, -0.0011960774, -0.7570164, 0.65312135)
+bones/18/rotation = Quaternion(-0.15327215, 0.38766965, 0.24476536, 0.8753913)
+bones/19/rotation = Quaternion(0.10783559, 0.015894713, -0.017638167, 0.9938853)
+bones/20/rotation = Quaternion(0.47287154, 0.0057191295, 0.014176582, 0.8809988)
+bones/21/rotation = Quaternion(0.06574593, 0.033809315, 0.2090639, 0.97510344)
+bones/23/rotation = Quaternion(0.40168163, 0.042029213, 0.9044864, -0.13707651)
+bones/24/rotation = Quaternion(-0.1711645, -0.0062847454, -0.010152363, 0.9851701)
+bones/25/rotation = Quaternion(0.43030578, -0.18015517, 0.046160895, 0.8833177)
+bones/26/rotation = Quaternion(0.32522565, -0.012605335, 0.0043355087, 0.9455425)
+bones/28/rotation = Quaternion(0.041757707, -0.06832636, 0.9956638, 0.04734371)
+bones/29/rotation = Quaternion(-0.2607726, 0.0047276597, 0.014190872, 0.96528447)
+bones/30/rotation = Quaternion(0.5934728, 0.31739578, -0.02743765, 0.7391192)
+bones/31/rotation = Quaternion(0.32399145, 0.017071113, -0.005796122, 0.9458883)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="T-Pose/Skeleton3D" index="2" unique_id=355196850]
+
+[node name="fuzil" parent="T-Pose/Skeleton3D/BoneAttachment3D" unique_id=672895083 instance=ExtResource("2_o83ti")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.12768567, 1.0319965, 0.471196)
+
+[node name="AnimationPlayer" parent="T-Pose" index="2" unique_id=447511117]
+libraries/Dying = ExtResource("3_5cs1f")
+"libraries/Rifle Aiming Idle" = ExtResource("4_ekwcj")
+"libraries/Walking Backwards" = ExtResource("5_eewpo")
+"libraries/Walking Left Turn" = ExtResource("6_3af6e")
+
+[editable path="T-Pose"]
