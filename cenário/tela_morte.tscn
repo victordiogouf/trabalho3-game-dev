@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://b3g261ldnelab"]
+
+[ext_resource type="FontFile" uid="uid://bws3aix3jt1ci" path="res://BlackOpsOne-Regular.ttf" id="1_qxa3t"]
+
+[node name="Control" type="Control" unique_id=1950640786]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1174864911]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.050980393, 0.07058824, 0.05490196, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=361056849]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = -11.5
+offset_right = 77.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1284711372]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_qxa3t")
+theme_override_font_sizes/font_size = 70
+text = "MORREU"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1953023805]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29411766, 0.3647059, 0.27450982, 1)
+theme_override_colors/font_hover_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_fonts/font = ExtResource("1_qxa3t")
+theme_override_font_sizes/font_size = 30
+text = "CONTINUAR
+"
+flat = true
+
+[node name="Button3" type="Button" parent="VBoxContainer" unique_id=1869651328]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29411766, 0.3647059, 0.27450982, 1)
+theme_override_colors/font_hover_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_fonts/font = ExtResource("1_qxa3t")
+theme_override_font_sizes/font_size = 30
+text = "SAIR
+"
+flat = true

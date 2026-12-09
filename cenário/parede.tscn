@@ -1,0 +1,53 @@
+[gd_scene format=4 uid="uid://d1bapan5wxfbt"]
+
+[ext_resource type="Material" uid="uid://biyc0knuwwy1g" path="res://cenário/parede.tres" id="1_0vafq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7p1m"]
+resource_name = "Material"
+cull_mode = 2
+albedo_color = Color(0.49998894, 0.49998894, 0.49998894, 1)
+roughness = 0.9
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_qwnhi"]
+_surfaces = [{
+"aabb": AABB(-2, -1.75, -0.19999999, 4, 3.5, 0.39999998),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwAFAAIABQAAAAIABgAEAAAABQAGAAAABwABAAQABwADAAEABgAHAAQABQADAAcABQAHAAYA"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////wAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAD///////8AAAAAAAAAAAAA//8AAAAAAAD//wAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_m0irh"]
+resource_name = "cenário_base_Cube_010"
+_surfaces = [{
+"aabb": AABB(-2, -1.75, -0.19999999, 4, 3.5, 0.39999998),
+"attribute_data": PackedByteArray("/5//f//f/z//3/9//5//P/9f/z//nwAA/5//P/9fAAD/X////5//v/+f////X/+//x//f/9f/z//X/9//x//P/9f/3//n/8//5//f/9f/z//X/+//5//f/+f/7//X/9/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_s7p1m"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////wAA//8AAP///////wAA//8AAP///////////////wAA////vwAA//////+//////////78AAAAA////vwAAAAD//1TVAAD//wAAVNUAAP////9U1QAAAAAAAFTVAAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///7///wAAAABU1f///////1TV/////wAAVNX//wAA//9U1QAAAAAAAP///////wAA//8AAP//AAD/////AAAAAP///3//v/9//7//f/+//3//v/////////////////////9U1VTVVNVU1VTVVNVU1VTVAAD/fwAA/38AAP9/AAD/f6oqqiqqKqoqqiqqKqoqqir/v/+//7//v/+//7//v/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_qwnhi")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_17le0"]
+data = PackedVector3Array(2, 1.75, -0.19999999, -2, 1.75, 0.19999999, -2, 1.75, -0.19999999, 2, 1.75, -0.19999999, 2, 1.75, 0.19999999, -2, 1.75, 0.19999999, 2, -1.75, 0.19999999, -2, 1.75, 0.19999999, 2, 1.75, 0.19999999, 2, -1.75, 0.19999999, -2, -1.75, 0.19999999, -2, 1.75, 0.19999999, -2, -1.75, 0.19999999, -2, 1.75, -0.19999999, -2, 1.75, 0.19999999, -2, -1.75, 0.19999999, -2, -1.75, -0.19999999, -2, 1.75, -0.19999999, -2, -1.75, -0.19999999, 2, -1.75, 0.19999999, 2, -1.75, -0.19999999, -2, -1.75, -0.19999999, -2, -1.75, 0.19999999, 2, -1.75, 0.19999999, 2, -1.75, -0.19999999, 2, 1.75, 0.19999999, 2, 1.75, -0.19999999, 2, -1.75, -0.19999999, 2, -1.75, 0.19999999, 2, 1.75, 0.19999999, -2, -1.75, -0.19999999, 2, 1.75, -0.19999999, -2, 1.75, -0.19999999, -2, -1.75, -0.19999999, 2, -1.75, -0.19999999, 2, 1.75, -0.19999999)
+
+[node name="parede" type="MeshInstance3D" unique_id=1012409091]
+mesh = SubResource("ArrayMesh_m0irh")
+surface_material_override/0 = ExtResource("1_0vafq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1369563126]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=456060144]
+shape = SubResource("ConcavePolygonShape3D_17le0")

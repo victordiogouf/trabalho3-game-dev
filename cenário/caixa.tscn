@@ -1,0 +1,71 @@
+[gd_scene format=4 uid="uid://4hlpr1tn24ou"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5d4t"]
+resource_name = "Materiais.001"
+cull_mode = 2
+albedo_color = Color(0.03226388, 0.1582216, 0, 1)
+roughness = 0.9
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vpxiy"]
+_surfaces = [{
+"aabb": AABB(-0.6, -0.55, -0.6, 1.2, 1.1, 1.2),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAwAEAAIABQADAAEAAAAFAAEABgAEAAMABQAGAAMABwACAAQABwAAAAIABgAHAAQAAAAAAAUABQAGAAYABwAAAAAAAAAFAAUABQAAAAcABwAHAAAABQAFAAYABQAHAAYABgAHAAcABgAGAAcA"),
+"name": "Materiais.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAA/////wAAAAD///////8AAAAAAAAAAAAA//8AAAAAAAD//wAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_x7vb1"]
+resource_name = "cenário_base_Cubo_001"
+_surfaces = [{
+"aabb": AABB(-0.6, -0.55, -0.6, 1.2, 1.1, 1.2),
+"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8//1////9f/7//X/+//1////9f/3//X/9//1//P/9f/z//XwAA/18AAA=="),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAGgAZABwAGgAcAB0AHQAcAB4AHQAeAB8AHwAeACAAHwAgACEA"),
+"material": SubResource("StandardMaterial3D_o5d4t"),
+"name": "Materiais.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 34,
+"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////AAAAAP///z8AAAAAAAD/PwAAAAAAAP8/AAAAAP///z///wAAAAD/P///AAAAAP8///8AAP///z///wAA////PwAAAAD///8/AAAAAP///z9U1VTVVNVU1VTVVNVU1VTV/7//v/+//7//v/+//7//v6oqqiqqKqoqqiqqKqoqqir/////////////////////AAD/fwAA/38AAP9/AAD/f/9//7//f/+//3//v/9//7////9/////f////3////9/////f////3////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_vpxiy")
+
+[sub_resource type="Gradient" id="Gradient_3ydas"]
+offsets = PackedFloat32Array(0.06716418, 0.96268654)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_o7kjq"]
+frequency = 0.15
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_g0aig"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_o7kjq")
+color_ramp = SubResource("Gradient_3ydas")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3fxle"]
+albedo_color = Color(0.29411766, 0.3254902, 0.1254902, 1)
+albedo_texture = SubResource("NoiseTexture2D_g0aig")
+metallic = 0.2
+roughness = 0.75
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4h2f8"]
+data = PackedVector3Array(-0.6, -0.55, 0.6, -0.6, 0.55, -0.6, -0.6, 0.55, 0.6, -0.6, -0.55, 0.6, -0.6, -0.55, -0.6, -0.6, 0.55, -0.6, -0.6, -0.55, -0.6, 0.6, 0.55, -0.6, -0.6, 0.55, -0.6, -0.6, -0.55, -0.6, 0.6, -0.55, -0.6, 0.6, 0.55, -0.6, 0.6, -0.55, -0.6, 0.6, 0.55, 0.6, 0.6, 0.55, -0.6, 0.6, -0.55, -0.6, 0.6, -0.55, 0.6, 0.6, 0.55, 0.6, 0.6, -0.55, 0.6, -0.6, 0.55, 0.6, 0.6, 0.55, 0.6, 0.6, -0.55, 0.6, -0.6, -0.55, 0.6, -0.6, 0.55, 0.6, -0.6, -0.55, -0.6, 0.6, -0.55, 0.6, 0.6, -0.55, -0.6, -0.6, -0.55, -0.6, -0.6, -0.55, 0.6, 0.6, -0.55, 0.6, 0.6, 0.55, -0.6, -0.6, 0.55, 0.6, -0.6, 0.55, -0.6, 0.6, 0.55, -0.6, 0.6, 0.55, 0.6, -0.6, 0.55, 0.6, -0.6, -0.55, 0.6, -0.6, -0.55, -0.6, -0.6, -0.55, -0.6, -0.6, -0.55, 0.6, -0.6, -0.55, 0.6, -0.6, -0.55, -0.6, -0.6, -0.55, -0.6, 0.6, -0.55, -0.6, 0.6, -0.55, -0.6, -0.6, -0.55, -0.6, -0.6, -0.55, -0.6, 0.6, -0.55, -0.6, 0.6, -0.55, -0.6, 0.6, -0.55, 0.6, 0.6, -0.55, 0.6, 0.6, -0.55, -0.6, 0.6, -0.55, -0.6, 0.6, -0.55, 0.6, 0.6, -0.55, 0.6, -0.6, -0.55, 0.6, -0.6, -0.55, 0.6, 0.6, -0.55, 0.6, 0.6, -0.55, 0.6, -0.6, -0.55, 0.6)
+
+[node name="caixa" type="MeshInstance3D" unique_id=2145316089]
+mesh = SubResource("ArrayMesh_x7vb1")
+surface_material_override/0 = SubResource("StandardMaterial3D_3fxle")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1941710953]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=842281700]
+shape = SubResource("ConcavePolygonShape3D_4h2f8")
