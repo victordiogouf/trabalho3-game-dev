@@ -1,20 +1,32 @@
 [gd_scene format=3 uid="uid://1jslwoupsthr"]
 
 [ext_resource type="PackedScene" uid="uid://ctxxsecuoxykm" path="res://enemy/assets/T-Pose.fbx" id="1_030df"]
+[ext_resource type="Script" uid="uid://o1rfvyws0oov" path="res://enemy/inimigo.gd" id="1_r1b0r"]
 [ext_resource type="PackedScene" uid="uid://c86g20enbusrv" path="res://enemy/assets/fuzil.blend" id="2_o83ti"]
 [ext_resource type="AnimationLibrary" uid="uid://c2sxgkyy4parh" path="res://enemy/assets/Dying.fbx" id="3_5cs1f"]
 [ext_resource type="AnimationLibrary" uid="uid://1yu8xjaue4ib" path="res://enemy/assets/Rifle Aiming Idle.fbx" id="4_ekwcj"]
 [ext_resource type="AnimationLibrary" uid="uid://du3glcucssww1" path="res://enemy/assets/Walking Backwards.fbx" id="5_eewpo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vu3ll"]
-radius = 0.6850586
-height = 1.4641113
+radius = 0.23583984
+height = 1.2491455
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r1b0r"]
+radius = 0.23583984
+height = 1.2491455
 
 [node name="inimigo" type="CharacterBody3D" unique_id=1573350621]
+script = ExtResource("1_r1b0r")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1313252742]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6751133, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5676304, 0)
 shape = SubResource("CapsuleShape3D_vu3ll")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=53150117]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=464978127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5676304, 0)
+shape = SubResource("CapsuleShape3D_r1b0r")
 
 [node name="T-Pose" parent="." unique_id=824460000 instance=ExtResource("1_030df")]
 
@@ -58,5 +70,9 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.1
 libraries/Dying = ExtResource("3_5cs1f")
 "libraries/Rifle Aiming Idle" = ExtResource("4_ekwcj")
 "libraries/Walking Backwards" = ExtResource("5_eewpo")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1215622395]
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_body_entered"]
 
 [editable path="T-Pose"]

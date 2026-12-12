@@ -56,7 +56,7 @@ bones/31/rotation = Quaternion(0.31954262, 0.007961515, -0.0026845858, 0.9475347
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="T-Pose/Skeleton3D" index="1" unique_id=400794492]
 
 [node name="pistola" parent="T-Pose/Skeleton3D/BoneAttachment3D" unique_id=365497117 instance=ExtResource("2_n7ghd")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.042078637, 0.898085, 0.42492145)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.042141102, 0.9027941, 0.42463964)
 
 [node name="AnimationPlayer" parent="T-Pose" index="2" unique_id=418328728]
 "libraries/Crouched Walking" = ExtResource("3_nvl01")

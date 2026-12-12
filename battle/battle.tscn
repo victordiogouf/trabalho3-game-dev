@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://no1v2pxcvvnb"]
+
+[ext_resource type="PackedScene" uid="uid://4hlpr1tn24ou" path="res://main/caixa.tscn" id="1_7fucf"]
+[ext_resource type="Script" uid="uid://bp7locf0rljg1" path="res://battle/battle.gd" id="1_iorop"]
+[ext_resource type="PackedScene" uid="uid://c4akwq0ukkd" path="res://main/chao.tscn" id="2_iorop"]
+[ext_resource type="PackedScene" uid="uid://d1bapan5wxfbt" path="res://main/parede.tscn" id="3_rxlun"]
+[ext_resource type="PackedScene" uid="uid://ientyvoa2j4x" path="res://main/parede_baixa.tscn" id="4_vlrs1"]
+[ext_resource type="PackedScene" uid="uid://dry2v6458q0fg" path="res://player/player.tscn" id="5_hvjow"]
+[ext_resource type="PackedScene" uid="uid://cu8gdeh5lxhm" path="res://enemy/boss.tscn" id="6_qybyd"]
+[ext_resource type="PackedScene" uid="uid://1jslwoupsthr" path="res://enemy/inimigo.tscn" id="7_eu6g2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gda3e"]
+bg_color = Color(0, 0, 0, 0.53333336)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7mbcf"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_kej8o"]
+font_size = 36
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Battle" type="Node3D" unique_id=997231590]
+script = ExtResource("1_iorop")
+
+[node name="caixa" parent="." unique_id=2145316089 instance=ExtResource("1_7fucf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="caixa2" parent="." unique_id=542281247 instance=ExtResource("1_7fucf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.80654526, 0)
+
+[node name="chao" parent="." unique_id=18281856 instance=ExtResource("2_iorop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="chao5" parent="." unique_id=1827884797 instance=ExtResource("2_iorop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="chao6" parent="." unique_id=2124984187 instance=ExtResource("2_iorop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 4)
+
+[node name="chao11" parent="." unique_id=1599681797 instance=ExtResource("2_iorop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 4)
+
+[node name="chao12" parent="." unique_id=1564280277 instance=ExtResource("2_iorop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+
+[node name="chao24" parent="." unique_id=55178132 instance=ExtResource("2_iorop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 4)
+surface_material_override/0 = null
+
+[node name="chao25" parent="." unique_id=641876496 instance=ExtResource("2_iorop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+surface_material_override/0 = null
+
+[node name="chao2" parent="." unique_id=1845922350 instance=ExtResource("2_iorop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 4)
+
+[node name="parede" parent="." unique_id=1012409091 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2)
+
+[node name="parede2" parent="." unique_id=1040993516 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, -2)
+
+[node name="parede3" parent="." unique_id=593186969 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, -2)
+
+[node name="parede4" parent="." unique_id=2031117456 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, -2)
+
+[node name="parede5" parent="." unique_id=922560989 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -2)
+
+[node name="parede24" parent="." unique_id=1161938829 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, -2)
+
+[node name="parede25" parent="." unique_id=1529851037 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -2)
+
+[node name="parede26" parent="." unique_id=1826566878 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, -2)
+
+[node name="parede27" parent="." unique_id=181603592 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, -2)
+
+[node name="parede28" parent="." unique_id=914895787 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4, -2)
+
+[node name="parede13" parent="." unique_id=35366102 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 6)
+
+[node name="parede18" parent="." unique_id=1287648211 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, 6)
+
+[node name="parede20" parent="." unique_id=1795688941 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 6)
+
+[node name="parede22" parent="." unique_id=1718644090 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, 6)
+
+[node name="parede23" parent="." unique_id=36685109 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, 6)
+
+[node name="parede31" parent="." unique_id=1933645833 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 4, 6)
+
+[node name="parede14" parent="." unique_id=82299966 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 6)
+
+[node name="parede15" parent="." unique_id=1065418797 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 6)
+
+[node name="parede16" parent="." unique_id=1183754872 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 6)
+
+[node name="parede17" parent="." unique_id=134315039 instance=ExtResource("3_rxlun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 6)
+
+[node name="parede7" parent="." unique_id=2052109214 instance=ExtResource("3_rxlun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, 1, 0)
+
+[node name="parede29" parent="." unique_id=410311987 instance=ExtResource("3_rxlun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, 4, 0)
+
+[node name="parede8" parent="." unique_id=863591210 instance=ExtResource("3_rxlun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, 1, 4)
+
+[node name="parede30" parent="." unique_id=1359430597 instance=ExtResource("3_rxlun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, 4, 4)
+
+[node name="parede19" parent="." unique_id=1562466949 instance=ExtResource("3_rxlun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11, 1, 4)
+
+[node name="parede21" parent="." unique_id=185154910 instance=ExtResource("3_rxlun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11, 1, 0)
+
+[node name="parede46" parent="." unique_id=1615452002 instance=ExtResource("3_rxlun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11, 4, 6)
+
+[node name="parede48" parent="." unique_id=901025655 instance=ExtResource("3_rxlun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11, 4, -2)
+
+[node name="parede47" parent="." unique_id=2055019593 instance=ExtResource("3_rxlun")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11, 4, 2)
+
+[node name="parede baixa" parent="." unique_id=1583840141 instance=ExtResource("4_vlrs1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3, -3)
+
+[node name="player" parent="." unique_id=1030031460 instance=ExtResource("5_hvjow")]
+transform = Transform3D(-0.9997153, 0, -0.023858778, 0, 1, 0, 0.023858778, 0, -0.9997153, 1.0778594, 0.08307636, 3.9897504)
+
+[node name="hp_mp" type="Label3D" parent="player" unique_id=1665242523]
+transform = Transform3D(-0.68387216, -0.032966115, -0.7288574, -0.010873738, 0.9993285, -0.034996912, 0.7295214, -0.01600803, -0.6837711, -0.17739755, 1.517164, 0)
+text = "Player
+HP 20/20
+MP 30/30"
+font_size = 26
+
+[node name="Enemy" type="Node3D" parent="." unique_id=2097226551]
+transform = Transform3D(0.79652995, 0, 0.6045992, 0, 1, 0, -0.6045992, 0, 0.79652995, 3.65, 0.845, 4.686)
+
+[node name="hp_mp" type="Label3D" parent="Enemy" unique_id=1276524302]
+transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, 0.6207563, 0.90470314, -5.3580303)
+text = "Enemy
+HP 20/20
+MP 20/20"
+font_size = 40
+
+[node name="boss" parent="Enemy" unique_id=1735615875 instance=ExtResource("6_qybyd")]
+transform = Transform3D(0.7965298, 0, -0.6045991, 0, 1, 0, 0.6045991, 0, 0.7965298, 0.65358686, -0.7631061, -5.386918)
+disable_moving = true
+
+[node name="inimigo" parent="Enemy" unique_id=1573350621 instance=ExtResource("7_eu6g2")]
+transform = Transform3D(0.829071, 0, -0.5591434, 0, 1, 0, 0.5591434, 0, 0.829071, 0.62531394, -0.7592631, -5.494522)
+visible = false
+disable_moving = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1792026293]
+transform = Transform3D(0.7965299, 0, 0.6045991, 0, 1, 0, -0.6045991, 0, 0.7965299, 3.65, 0.845, 4.686)
+current = true
+fov = 61.7
+
+[node name="ui" type="Control" parent="." unique_id=1389761241]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 15.0
+offset_top = 11.0
+offset_right = 1137.0
+offset_bottom = 639.0
+
+[node name="PanelContainer" type="PanelContainer" parent="ui" unique_id=1137154451]
+layout_mode = 0
+offset_left = 927.0
+offset_top = 375.0
+offset_right = 1115.0
+offset_bottom = 619.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gda3e")
+
+[node name="MarginContainer" type="MarginContainer" parent="ui/PanelContainer" unique_id=394572854]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Attack" type="VBoxContainer" parent="ui/PanelContainer/MarginContainer" unique_id=1542887963]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ui/PanelContainer/MarginContainer/Attack" unique_id=965567130]
+layout_mode = 2
+text = "Attack"
+label_settings = SubResource("LabelSettings_7mbcf")
+
+[node name="Attack" type="Button" parent="ui/PanelContainer/MarginContainer/Attack" unique_id=755194578]
+layout_mode = 2
+text = "Attack"
+
+[node name="Skill1" type="Button" parent="ui/PanelContainer/MarginContainer/Attack" unique_id=241093589]
+layout_mode = 2
+text = "Skill 1"
+
+[node name="Skill2" type="Button" parent="ui/PanelContainer/MarginContainer/Attack" unique_id=846009596]
+layout_mode = 2
+text = "Skill 2"
+
+[node name="Skill3" type="Button" parent="ui/PanelContainer/MarginContainer/Attack" unique_id=1265448947]
+layout_mode = 2
+text = "Skill 3"
+
+[node name="Skill4" type="Button" parent="ui/PanelContainer/MarginContainer/Attack" unique_id=1870911267]
+layout_mode = 2
+text = "Skill 4"
+
+[node name="Info" type="Label" parent="ui" unique_id=1196084797]
+layout_mode = 0
+offset_left = 345.0
+offset_top = 16.0
+offset_right = 825.0
+offset_bottom = 66.0
+text = "Info"
+label_settings = SubResource("LabelSettings_kej8o")
+horizontal_alignment = 1
+
+[connection signal="pressed" from="ui/PanelContainer/MarginContainer/Attack/Attack" to="." method="_on_attack_pressed"]
+[connection signal="pressed" from="ui/PanelContainer/MarginContainer/Attack/Skill1" to="." method="_on_skill_1_pressed"]
+[connection signal="pressed" from="ui/PanelContainer/MarginContainer/Attack/Skill2" to="." method="_on_skill_2_pressed"]
+[connection signal="pressed" from="ui/PanelContainer/MarginContainer/Attack/Skill3" to="." method="_on_skill_3_pressed"]
+[connection signal="pressed" from="ui/PanelContainer/MarginContainer/Attack/Skill4" to="." method="_on_skill_4_pressed"]
