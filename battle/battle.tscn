@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://d1bapan5wxfbt" path="res://main/parede.tscn" id="3_rxlun"]
 [ext_resource type="PackedScene" uid="uid://ientyvoa2j4x" path="res://main/parede_baixa.tscn" id="4_vlrs1"]
 [ext_resource type="PackedScene" uid="uid://dry2v6458q0fg" path="res://player/player.tscn" id="5_hvjow"]
+[ext_resource type="Material" uid="uid://biyc0knuwwy1g" path="res://main/parede.tres" id="5_rgsk0"]
 [ext_resource type="PackedScene" uid="uid://cu8gdeh5lxhm" path="res://enemy/boss.tscn" id="6_qybyd"]
 [ext_resource type="PackedScene" uid="uid://1jslwoupsthr" path="res://enemy/inimigo.tscn" id="7_eu6g2"]
 [ext_resource type="StyleBox" uid="uid://cbgan31ug7d4d" path="res://normal.tres" id="9_qybyd"]
@@ -13,6 +14,7 @@
 [ext_resource type="StyleBox" uid="uid://dcobb8dgpu5fp" path="res://hover.tres" id="11_t8p1f"]
 [ext_resource type="StyleBox" uid="uid://bmlllgyftx5nt" path="res://disabled.tres" id="12_rgsk0"]
 [ext_resource type="StyleBox" uid="uid://c746a84l1vbxb" path="res://fous.tres" id="13_eu6g2"]
+[ext_resource type="AudioStream" uid="uid://bvftu5qgb217p" path="res://faluta1gd-converted.mp3" id="14_t8p1f"]
 
 [sub_resource type="Theme" id="Theme_0x4qh"]
 
@@ -146,6 +148,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 6)
 
 [node name="parede7" parent="." unique_id=2052109214 instance=ExtResource("3_rxlun")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, 1, 0)
+material_overlay = ExtResource("5_rgsk0")
 
 [node name="parede29" parent="." unique_id=410311987 instance=ExtResource("3_rxlun")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4, 4, 0)
@@ -173,6 +176,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11, 
 
 [node name="parede baixa" parent="." unique_id=1583840141 instance=ExtResource("4_vlrs1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3, -3)
+surface_material_override/0 = ExtResource("5_rgsk0")
 
 [node name="player" parent="." unique_id=1030031460 instance=ExtResource("5_hvjow")]
 transform = Transform3D(-0.9997153, 0, -0.023858778, 0, 1, 0, 0.023858778, 0, -0.9997153, 1.0778594, 0.08307636, 3.9897504)
@@ -368,6 +372,11 @@ offset_bottom = 66.0
 text = "Info"
 label_settings = SubResource("LabelSettings_kej8o")
 horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1786660438]
+stream = ExtResource("14_t8p1f")
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="ui/PanelContainer/MarginContainer/Attack/Attack" to="." method="_on_attack_pressed"]
 [connection signal="pressed" from="ui/PanelContainer/MarginContainer/Attack/Skill1" to="." method="_on_skill_1_pressed"]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dpwuglk3n2d4m"]
 
 [ext_resource type="FontFile" uid="uid://bws3aix3jt1ci" path="res://shared/fonts/BlackOpsOne-Regular.ttf" id="1_cnlic"]
+[ext_resource type="Script" uid="uid://qoaffkvdas4c" path="res://ui/start/tela_início.gd" id="1_t1miq"]
 [ext_resource type="AudioStream" uid="uid://h0ya5rc2r6xv" path="res://gaitagd-converted.mp3" id="2_yc4q3"]
 
 [node name="Control" type="Control" unique_id=1950640786]
@@ -10,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_t1miq")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1174864911]
 layout_mode = 1
@@ -78,3 +80,5 @@ flat = true
 stream = ExtResource("2_yc4q3")
 autoplay = true
 parameters/looping = true
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
