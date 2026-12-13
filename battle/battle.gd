@@ -65,6 +65,12 @@ func _process(delta: float) -> void:
 	update_label(false)
 	if GameState.collided_enemy.hp <= 0:
 		win = true
+		if GameState.collided_enemy.name == "Boss":
+			$"Enemy/boss/T-Pose/AnimationPlayer".current_animation = "Mutant Dying/mixamo_com"
+			$"Enemy/boss/T-Pose/AnimationPlayer".play()
+		else:
+			$"Enemy/inimigo/T-Pose/AnimationPlayer".current_animation = "Dying/mixamo_com"
+			$"Enemy/inimigo/T-Pose/AnimationPlayer".play()
 		if GameState.last_scene:
 			GameState.returning_from_battle = true
 			var r = GameState.collided_enemy.defeat_reward()
@@ -72,13 +78,20 @@ func _process(delta: float) -> void:
 			GameState.player.hp = GameState.player.max_hp()
 			GameState.player.mp = GameState.player.max_mp()
 			$ui/Info.text = "Player Ganhou! Reward: " + str(r) + " levels"
-			await get_tree().create_timer(3).timeout
+			
+			await get_tree().create_timer(7).timeout
 			get_tree().change_scene_to_file("res://main/fase.tscn")
 		else:
 			$ui/Info.text = "Player ganhou!"
 		return
 	if GameState.player.hp<=0:
+		win = true
+		$ui/Info.text = "Player Perdeu!"
+		$"player/T-Pose/AnimationPlayer".current_animation = "Dying/mixamo_com"
+		$"player/T-Pose/AnimationPlayer".play()
+		await get_tree().create_timer(7).timeout
 		get_tree().change_scene_to_file("res://ui/death/tela_morte.tscn")
+		return
 	if enemyturn:
 		enemy_turn()
 		
