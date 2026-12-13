@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dpwuglk3n2d4m"]
 
 [ext_resource type="FontFile" uid="uid://bws3aix3jt1ci" path="res://shared/fonts/BlackOpsOne-Regular.ttf" id="1_cnlic"]
+[ext_resource type="AudioStream" uid="uid://h0ya5rc2r6xv" path="res://gaitagd-converted.mp3" id="2_yc4q3"]
 
 [node name="Control" type="Control" unique_id=1950640786]
 layout_mode = 3
@@ -72,3 +73,8 @@ theme_override_font_sizes/font_size = 40
 text = "SAIR
 "
 flat = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1643108455]
+stream = ExtResource("2_yc4q3")
+autoplay = true
+parameters/looping = true

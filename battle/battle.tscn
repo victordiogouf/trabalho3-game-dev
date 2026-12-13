@@ -8,17 +8,46 @@
 [ext_resource type="PackedScene" uid="uid://dry2v6458q0fg" path="res://player/player.tscn" id="5_hvjow"]
 [ext_resource type="PackedScene" uid="uid://cu8gdeh5lxhm" path="res://enemy/boss.tscn" id="6_qybyd"]
 [ext_resource type="PackedScene" uid="uid://1jslwoupsthr" path="res://enemy/inimigo.tscn" id="7_eu6g2"]
+[ext_resource type="StyleBox" uid="uid://cbgan31ug7d4d" path="res://normal.tres" id="9_qybyd"]
+[ext_resource type="StyleBox" uid="uid://cu2jinmwralf7" path="res://pressed.tres" id="10_eu6g2"]
+[ext_resource type="StyleBox" uid="uid://dcobb8dgpu5fp" path="res://hover.tres" id="11_t8p1f"]
+[ext_resource type="StyleBox" uid="uid://bmlllgyftx5nt" path="res://disabled.tres" id="12_rgsk0"]
+[ext_resource type="StyleBox" uid="uid://c746a84l1vbxb" path="res://fous.tres" id="13_eu6g2"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gda3e"]
-bg_color = Color(0, 0, 0, 0.53333336)
+[sub_resource type="Theme" id="Theme_0x4qh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_61usi"]
+bg_color = Color(0, 0.62352943, 0.41960785, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0.6784314, 0.2627451, 1)
+border_blend = true
+corner_detail = 10
+shadow_color = Color(0, 0.64705884, 0.3137255, 1)
+
+[sub_resource type="Theme" id="Theme_pdi5j"]
+
+[sub_resource type="Theme" id="Theme_i2vlp"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7mbcf"]
 font_size = 32
+font_color = Color(0.4, 0.6901961, 0.19607843, 1)
+outline_size = 5
+outline_color = Color(0.06666667, 0.39215687, 0.7058824, 1)
+shadow_size = 5
+shadow_color = Color(0.15686275, 0.5294118, 0.78431374, 1)
+
+[sub_resource type="Theme" id="Theme_r70ie"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_kej8o"]
 font_size = 36
-outline_size = 2
-outline_color = Color(0, 0, 0, 1)
+font_color = Color(1, 0.4117647, 0.7058824, 1)
+outline_size = 10
+outline_color = Color(0.20784314, 0.36862746, 0.23137255, 1)
+shadow_size = 10
+shadow_color = Color(0.44313726, 0.6509804, 0.8235294, 1)
 
 [node name="Battle" type="Node3D" unique_id=997231590]
 script = ExtResource("1_iorop")
@@ -150,6 +179,8 @@ transform = Transform3D(-0.9997153, 0, -0.023858778, 0, 1, 0, 0.023858778, 0, -0
 
 [node name="hp_mp" type="Label3D" parent="player" unique_id=1665242523]
 transform = Transform3D(-0.68387216, -0.032966115, -0.7288574, -0.010873738, 0.9993285, -0.034996912, 0.7295214, -0.01600803, -0.6837711, -0.17739755, 1.517164, 0)
+modulate = Color(0.57254905, 0.23529412, 0.003921569, 1)
+outline_modulate = Color(0.9882353, 0.96862745, 0.36862746, 1)
 text = "Player
 HP 20/20
 MP 30/30"
@@ -160,6 +191,8 @@ transform = Transform3D(0.79652995, 0, 0.6045992, 0, 1, 0, -0.6045992, 0, 0.7965
 
 [node name="hp_mp" type="Label3D" parent="Enemy" unique_id=1276524302]
 transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, 0.6207563, 0.90470314, -5.3580303)
+modulate = Color(0.19215687, 0.5686275, 0.46666667, 1)
+outline_modulate = Color(0.3764706, 0.18431373, 0.41960785, 1)
 text = "Enemy
 HP 20/20
 MP 20/20"
@@ -193,10 +226,12 @@ offset_left = 927.0
 offset_top = 375.0
 offset_right = 1115.0
 offset_bottom = 619.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_gda3e")
+theme = SubResource("Theme_0x4qh")
+theme_override_styles/panel = SubResource("StyleBoxFlat_61usi")
 
 [node name="MarginContainer" type="MarginContainer" parent="ui/PanelContainer" unique_id=394572854]
 layout_mode = 2
+theme = SubResource("Theme_pdi5j")
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
@@ -204,6 +239,7 @@ theme_override_constants/margin_bottom = 12
 
 [node name="Attack" type="VBoxContainer" parent="ui/PanelContainer/MarginContainer" unique_id=1542887963]
 layout_mode = 2
+theme = SubResource("Theme_i2vlp")
 
 [node name="Label" type="Label" parent="ui/PanelContainer/MarginContainer/Attack" unique_id=965567130]
 layout_mode = 2
@@ -212,23 +248,116 @@ label_settings = SubResource("LabelSettings_7mbcf")
 
 [node name="Attack" type="Button" parent="ui/PanelContainer/MarginContainer/Attack" unique_id=755194578]
 layout_mode = 2
+theme = SubResource("Theme_r70ie")
+theme_override_colors/font_color = Color(0.6666667, 0.59607846, 0.6627451, 1)
+theme_override_colors/font_focus_color = Color(0.95686275, 0, 0.6313726, 1)
+theme_override_colors/font_pressed_color = Color(0.9411765, 1, 0.9411765, 1)
+theme_override_colors/font_hover_color = Color(0, 0.42745098, 0.6901961, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.28627452, 0.4745098, 0.41960785, 1)
+theme_override_colors/font_disabled_color = Color(1, 0, 0.7764706, 1)
+theme_override_colors/font_outline_color = Color(1, 0.11372549, 0.80784315, 1)
+theme_override_styles/normal = ExtResource("9_qybyd")
+theme_override_styles/normal_mirrored = ExtResource("9_qybyd")
+theme_override_styles/pressed = ExtResource("10_eu6g2")
+theme_override_styles/pressed_mirrored = ExtResource("10_eu6g2")
+theme_override_styles/hover = ExtResource("11_t8p1f")
+theme_override_styles/hover_mirrored = ExtResource("11_t8p1f")
+theme_override_styles/hover_pressed = ExtResource("11_t8p1f")
+theme_override_styles/hover_pressed_mirrored = ExtResource("11_t8p1f")
+theme_override_styles/disabled = ExtResource("12_rgsk0")
+theme_override_styles/disabled_mirrored = ExtResource("12_rgsk0")
+theme_override_styles/focus = ExtResource("13_eu6g2")
 text = "Attack"
 
 [node name="Skill1" type="Button" parent="ui/PanelContainer/MarginContainer/Attack" unique_id=241093589]
 layout_mode = 2
-text = "Skill 1"
+theme_override_colors/font_color = Color(0.6666667, 0.59607846, 0.6627451, 1)
+theme_override_colors/font_focus_color = Color(0.95686275, 0, 0.6313726, 1)
+theme_override_colors/font_pressed_color = Color(0.9411765, 1, 0.9411765, 1)
+theme_override_colors/font_hover_color = Color(0, 0.42745098, 0.6901961, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.28627452, 0.4745098, 0.41960785, 1)
+theme_override_colors/font_disabled_color = Color(1, 0, 0.7764706, 1)
+theme_override_colors/font_outline_color = Color(1, 0.11372549, 0.80784315, 1)
+theme_override_styles/normal = ExtResource("9_qybyd")
+theme_override_styles/normal_mirrored = ExtResource("9_qybyd")
+theme_override_styles/pressed = ExtResource("10_eu6g2")
+theme_override_styles/pressed_mirrored = ExtResource("10_eu6g2")
+theme_override_styles/hover = ExtResource("11_t8p1f")
+theme_override_styles/hover_mirrored = ExtResource("11_t8p1f")
+theme_override_styles/hover_pressed = ExtResource("11_t8p1f")
+theme_override_styles/hover_pressed_mirrored = ExtResource("11_t8p1f")
+theme_override_styles/disabled = ExtResource("12_rgsk0")
+theme_override_styles/disabled_mirrored = ExtResource("12_rgsk0")
+theme_override_styles/focus = ExtResource("13_eu6g2")
+text = "Poison Bullet
+"
 
 [node name="Skill2" type="Button" parent="ui/PanelContainer/MarginContainer/Attack" unique_id=846009596]
 layout_mode = 2
-text = "Skill 2"
+theme_override_colors/font_color = Color(0.6666667, 0.59607846, 0.6627451, 1)
+theme_override_colors/font_focus_color = Color(0.95686275, 0, 0.6313726, 1)
+theme_override_colors/font_pressed_color = Color(0.9411765, 1, 0.9411765, 1)
+theme_override_colors/font_hover_color = Color(0, 0.42745098, 0.6901961, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.28627452, 0.4745098, 0.41960785, 1)
+theme_override_colors/font_disabled_color = Color(1, 0, 0.7764706, 1)
+theme_override_colors/font_outline_color = Color(1, 0.11372549, 0.80784315, 1)
+theme_override_styles/normal = ExtResource("9_qybyd")
+theme_override_styles/normal_mirrored = ExtResource("9_qybyd")
+theme_override_styles/pressed = ExtResource("10_eu6g2")
+theme_override_styles/pressed_mirrored = ExtResource("10_eu6g2")
+theme_override_styles/hover = ExtResource("11_t8p1f")
+theme_override_styles/hover_mirrored = ExtResource("11_t8p1f")
+theme_override_styles/hover_pressed = ExtResource("11_t8p1f")
+theme_override_styles/hover_pressed_mirrored = ExtResource("11_t8p1f")
+theme_override_styles/disabled = ExtResource("12_rgsk0")
+theme_override_styles/disabled_mirrored = ExtResource("12_rgsk0")
+theme_override_styles/focus = ExtResource("13_eu6g2")
+text = "Eletric Shot"
 
 [node name="Skill3" type="Button" parent="ui/PanelContainer/MarginContainer/Attack" unique_id=1265448947]
 layout_mode = 2
-text = "Skill 3"
+theme_override_colors/font_color = Color(0.6666667, 0.59607846, 0.6627451, 1)
+theme_override_colors/font_focus_color = Color(0.95686275, 0, 0.6313726, 1)
+theme_override_colors/font_pressed_color = Color(0.9411765, 1, 0.9411765, 1)
+theme_override_colors/font_hover_color = Color(0, 0.42745098, 0.6901961, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.28627452, 0.4745098, 0.41960785, 1)
+theme_override_colors/font_disabled_color = Color(1, 0, 0.7764706, 1)
+theme_override_colors/font_outline_color = Color(1, 0.11372549, 0.80784315, 1)
+theme_override_styles/normal = ExtResource("9_qybyd")
+theme_override_styles/normal_mirrored = ExtResource("9_qybyd")
+theme_override_styles/pressed = ExtResource("10_eu6g2")
+theme_override_styles/pressed_mirrored = ExtResource("10_eu6g2")
+theme_override_styles/hover = ExtResource("11_t8p1f")
+theme_override_styles/hover_mirrored = ExtResource("11_t8p1f")
+theme_override_styles/hover_pressed = ExtResource("11_t8p1f")
+theme_override_styles/hover_pressed_mirrored = ExtResource("11_t8p1f")
+theme_override_styles/disabled = ExtResource("12_rgsk0")
+theme_override_styles/disabled_mirrored = ExtResource("12_rgsk0")
+theme_override_styles/focus = ExtResource("13_eu6g2")
+text = "Armor Breaker"
 
 [node name="Skill4" type="Button" parent="ui/PanelContainer/MarginContainer/Attack" unique_id=1870911267]
 layout_mode = 2
-text = "Skill 4"
+theme_override_colors/font_color = Color(0.6666667, 0.59607846, 0.6627451, 1)
+theme_override_colors/font_focus_color = Color(0.95686275, 0, 0.6313726, 1)
+theme_override_colors/font_pressed_color = Color(0.9411765, 1, 0.9411765, 1)
+theme_override_colors/font_hover_color = Color(0, 0.42745098, 0.6901961, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.28627452, 0.4745098, 0.41960785, 1)
+theme_override_colors/font_disabled_color = Color(1, 0, 0.7764706, 1)
+theme_override_colors/font_outline_color = Color(1, 0.11372549, 0.80784315, 1)
+theme_override_styles/normal = ExtResource("9_qybyd")
+theme_override_styles/normal_mirrored = ExtResource("9_qybyd")
+theme_override_styles/pressed = ExtResource("10_eu6g2")
+theme_override_styles/pressed_mirrored = ExtResource("10_eu6g2")
+theme_override_styles/hover = ExtResource("11_t8p1f")
+theme_override_styles/hover_mirrored = ExtResource("11_t8p1f")
+theme_override_styles/hover_pressed = ExtResource("11_t8p1f")
+theme_override_styles/hover_pressed_mirrored = ExtResource("11_t8p1f")
+theme_override_styles/disabled = ExtResource("12_rgsk0")
+theme_override_styles/disabled_mirrored = ExtResource("12_rgsk0")
+theme_override_styles/focus = ExtResource("13_eu6g2")
+text = "Sniper Gambit
+"
 
 [node name="Info" type="Label" parent="ui" unique_id=1196084797]
 layout_mode = 0

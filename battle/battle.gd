@@ -13,18 +13,26 @@ var enemyturn:bool
 func update_label(player: bool) -> void:
 	if player:
 		player_label.text = "Player\n"
-		player_label.text += "HP " + str(GameState.player.hp)+"/"+str(GameState.player.max_hp())
-		player_label.text += "\nMP " + str(GameState.player.mp)+"/"+str(GameState.player.max_mp())
+		if GameState.player.hp>0:
+			player_label.text += "HP " + str(GameState.player.hp)+"/"+str(GameState.player.max_hp())
+		else: 
+			player_label.text += "HP " + str(0)+"/"+str(GameState.player.max_hp())
+		if GameState.player.mp>0:
+			player_label.text += "\nMP " + str(GameState.player.mp)+"/"+str(GameState.player.max_mp())
+		else: 
+			player_label.text += "MP " + str(0)+"/"+str(GameState.player.max_mp())
 	else:
 		enemy_label.text = "Enemy\n"
-		enemy_label.text += "HP " + str(GameState.collided_enemy.hp)+"/"+str(GameState.collided_enemy.max_hp())
-		enemy_label.text += "\nMP " + str(GameState.collided_enemy.mp)+"/"+str(GameState.collided_enemy.max_mp())
+		if GameState.collided_enemy.hp>0:
+			enemy_label.text += "HP " + str(GameState.collided_enemy.hp)+"/"+str(GameState.collided_enemy.max_hp())
+		else:
+			enemy_label.text += "HP " + str(0)+"/"+str(GameState.collided_enemy.max_hp())
+		if GameState.collided_enemy.mp>0:
+			enemy_label.text += "\nMP " + str(GameState.collided_enemy.mp)+"/"+str(GameState.collided_enemy.max_mp())
+		else:
+			enemy_label.text += "\nMP " + str(0)+"/"+str(GameState.collided_enemy.max_mp())
 
 func _ready() -> void:
-	skill_1.text=GameState.player.skills[0].name
-	skill_2.text=GameState.player.skills[1].name
-	skill_3.text=GameState.player.skills[2].name
-	skill_4.text=GameState.player.skills[3].name
 	update_label(true)
 	update_label(false)
 

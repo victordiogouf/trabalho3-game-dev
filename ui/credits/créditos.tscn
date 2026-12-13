@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://bws3aix3jt1ci" path="res://shared/fonts/BlackOpsOne-Regular.ttf" id="1_qrfhj"]
 [ext_resource type="Script" uid="uid://b20505xkbk6rl" path="res://ui/credits/label.gd" id="2_6ylvh"]
+[ext_resource type="AudioStream" uid="uid://c76ykreiqhc6f" path="res://falusat2gd-converted.mp3" id="3_eh287"]
 
 [node name="c´reditos" type="Control" unique_id=311672538]
 layout_mode = 3
@@ -28,3 +29,8 @@ theme_override_fonts/font = ExtResource("1_qrfhj")
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 script = ExtResource("2_6ylvh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1660648850]
+stream = ExtResource("3_eh287")
+autoplay = true
+parameters/looping = true

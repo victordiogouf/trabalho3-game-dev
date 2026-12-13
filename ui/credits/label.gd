@@ -4,17 +4,14 @@ var container := VBoxContainer.new()
 var fonte: Font
 
 func _ready() -> void:
-	# Pega a fonte BlackOpsOne que você já colocou no Label
+
 	fonte = get_theme_font("font")
-	text = "" # Limpa o texto do Label base
-	
-	# Configura o container que vai segurar todos os blocos
+	text = "" 
 	container.size.x = 1152
 	container.position = Vector2(0, 660)
 	container.add_theme_constant_override("separation", 6)
 	get_parent().add_child.call_deferred(container)
-	
-	# Monta os créditos com cores e tamanhos diferentes:
+
 	add_linha("SANDRA: REVENGEANCE", 64, Color("#738c69"))
 	add_linha("DCC148-2026.3 - Desenvolvimento de Jogos", 24, Color.WHITE)
 	add_espaco(110)
