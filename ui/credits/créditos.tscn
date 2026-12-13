@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jm6m0xi5h8q"]
 
 [ext_resource type="FontFile" uid="uid://bws3aix3jt1ci" path="res://shared/fonts/BlackOpsOne-Regular.ttf" id="1_qrfhj"]
+[ext_resource type="Script" uid="uid://b4m0mgk704v08" path="res://ui/credits/créditos.gd" id="1_yltf4"]
 [ext_resource type="Script" uid="uid://b20505xkbk6rl" path="res://ui/credits/label.gd" id="2_6ylvh"]
 [ext_resource type="AudioStream" uid="uid://c76ykreiqhc6f" path="res://falusat2gd-converted.mp3" id="3_eh287"]
 
@@ -11,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_yltf4")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1033114146]
 layout_mode = 1
@@ -34,3 +36,14 @@ script = ExtResource("2_6ylvh")
 stream = ExtResource("3_eh287")
 autoplay = true
 parameters/looping = true
+
+[node name="Button" type="Button" parent="." unique_id=1206680079]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_fonts/font = ExtResource("1_qrfhj")
+theme_override_font_sizes/font_size = 32
+text = "VOLTAR
+"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

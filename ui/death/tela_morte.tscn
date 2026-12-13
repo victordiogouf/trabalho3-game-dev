@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b3g261ldnelab"]
 
+[ext_resource type="Script" uid="uid://d4binhpqs3anp" path="res://ui/death/tela_morte.gd" id="1_l14xw"]
 [ext_resource type="FontFile" uid="uid://bws3aix3jt1ci" path="res://shared/fonts/BlackOpsOne-Regular.ttf" id="1_qxa3t"]
 
 [node name="Control" type="Control" unique_id=1950640786]
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_l14xw")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1174864911]
 layout_mode = 1
@@ -63,3 +65,6 @@ theme_override_font_sizes/font_size = 30
 text = "SAIR
 "
 flat = true
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button3" to="." method="_on_button_3_pressed"]

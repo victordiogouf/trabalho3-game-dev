@@ -23,24 +23,17 @@ ambient_light_energy = 0.8
 
 [sub_resource type="GDScript" id="GDScript_q76x3"]
 script/source = "extends CharacterBody3D
-
-
+@onready var camera: Camera3D = $SpringArm3D/Camera3D
+var mouse_sensitivity = 0.003
+var camera_rotation_x = 0.0
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-
-	# Handle jump.
-	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+
+	var direction := (transform.basis * Vector3(-input_dir.x, 0, -input_dir.y)).normalized()
+
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
@@ -49,144 +42,206 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+func _ready() -> void:
+	camera.make_current()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		rotate_y(-event.relative.x * mouse_sensitivity)
+
+		camera_rotation_x -= event.relative.y * mouse_sensitivity
+		camera_rotation_x = clamp(camera_rotation_x, -1.4, 1.4)
+		camera.rotation.x = camera_rotation_x
+
+	if event.is_action_pressed(\"ui_cancel\"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 "
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_05nus"]
+radius = 0.2
 
 [node name="fase" type="Node3D" unique_id=38770786]
 
 [node name="parede" parent="." unique_id=1012409091 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
+surface_material_override/0 = null
 
 [node name="parede21" parent="." unique_id=624617274 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 2)
+surface_material_override/0 = null
 
 [node name="parede22" parent="." unique_id=1752466484 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1, 2)
+surface_material_override/0 = null
 
 [node name="parede34" parent="." unique_id=273129595 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1, 2)
+surface_material_override/0 = null
 
 [node name="parede37" parent="." unique_id=1078856539 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1, 2)
+surface_material_override/0 = null
 
 [node name="parede23" parent="." unique_id=315900103 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4, 2)
+surface_material_override/0 = null
 
 [node name="parede35" parent="." unique_id=47637845 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4, 2)
+surface_material_override/0 = null
 
 [node name="parede36" parent="." unique_id=1357091980 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4, 2)
+surface_material_override/0 = null
 
 [node name="parede24" parent="." unique_id=212321673 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, 2)
+surface_material_override/0 = null
 
 [node name="parede2" parent="." unique_id=744742463 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 2)
+surface_material_override/0 = null
 
 [node name="parede3" parent="." unique_id=186648991 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 2)
+surface_material_override/0 = null
 
 [node name="parede14" parent="." unique_id=735423887 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, 2)
+surface_material_override/0 = null
 
 [node name="parede13" parent="." unique_id=2100213175 instance=ExtResource("3_4u8by")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 1, 0)
+surface_material_override/0 = null
 
 [node name="parede25" parent="." unique_id=1174532312 instance=ExtResource("3_4u8by")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 4, -4)
+surface_material_override/0 = null
 
 [node name="parede26" parent="." unique_id=270689852 instance=ExtResource("3_4u8by")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 1, -4)
+surface_material_override/0 = null
 
 [node name="parede27" parent="." unique_id=423784108 instance=ExtResource("3_4u8by")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 1, 0)
+surface_material_override/0 = null
 
 [node name="parede16" parent="." unique_id=955508413 instance=ExtResource("3_4u8by")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, 4, 0)
+surface_material_override/0 = null
 
 [node name="parede4" parent="." unique_id=201722920 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, -6)
+surface_material_override/0 = null
 
 [node name="parede28" parent="." unique_id=821866727 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, -6)
+surface_material_override/0 = null
 
 [node name="parede29" parent="." unique_id=651357728 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4, -6)
+surface_material_override/0 = null
 
 [node name="parede5" parent="." unique_id=1083980032 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, -6)
+surface_material_override/0 = null
 
 [node name="parede6" parent="." unique_id=1777272742 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6)
+surface_material_override/0 = null
 
 [node name="parede17" parent="." unique_id=2120245057 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -6)
+surface_material_override/0 = null
 
 [node name="parede18" parent="." unique_id=736187845 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1, -6)
+surface_material_override/0 = null
 
 [node name="parede30" parent="." unique_id=1652301669 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1, -6)
+surface_material_override/0 = null
 
 [node name="parede31" parent="." unique_id=681233712 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1, -6)
+surface_material_override/0 = null
 
 [node name="parede38" parent="." unique_id=12963543 instance=ExtResource("3_4u8by")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18, 1, -6)
+surface_material_override/0 = null
 
 [node name="parede39" parent="." unique_id=897488948 instance=ExtResource("3_4u8by")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18, 1, 2)
+surface_material_override/0 = null
 
 [node name="parede40" parent="." unique_id=351515221 instance=ExtResource("3_4u8by")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18, 4, 2)
+surface_material_override/0 = null
 
 [node name="parede41" parent="." unique_id=306437320 instance=ExtResource("3_4u8by")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18, 4, -6)
+surface_material_override/0 = null
 
 [node name="parede42" parent="." unique_id=1567368929 instance=ExtResource("3_4u8by")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18, 4, -6)
+surface_material_override/0 = null
 
 [node name="parede43" parent="." unique_id=231950126 instance=ExtResource("3_4u8by")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18, 5, -2)
+surface_material_override/0 = null
 
 [node name="parede44" parent="." unique_id=1408672648 instance=ExtResource("3_4u8by")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18.229042, 2, -2)
+surface_material_override/0 = null
 
 [node name="parede45" parent="." unique_id=802994277 instance=ExtResource("3_4u8by")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -18.229042, 1.0402703, -2)
+surface_material_override/0 = null
 
 [node name="parede7" parent="." unique_id=767687915 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -6)
+surface_material_override/0 = null
 
 [node name="parede19" parent="." unique_id=55051385 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, -6)
+surface_material_override/0 = null
 
 [node name="parede20" parent="." unique_id=820656473 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4, -6)
+surface_material_override/0 = null
 
 [node name="parede32" parent="." unique_id=1617304978 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4, -6)
+surface_material_override/0 = null
 
 [node name="parede33" parent="." unique_id=971925027 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4, -6)
+surface_material_override/0 = null
 
 [node name="parede8" parent="." unique_id=358386901 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, -6)
+surface_material_override/0 = null
 
 [node name="parede9" parent="." unique_id=1286275287 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, -6)
+surface_material_override/0 = null
 
 [node name="parede10" parent="." unique_id=587703863 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, 2)
+surface_material_override/0 = null
 
 [node name="parede15" parent="." unique_id=1320208552 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4, 2)
+surface_material_override/0 = null
 
 [node name="parede11" parent="." unique_id=626451087 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, 2)
+surface_material_override/0 = null
 
 [node name="parede12" parent="." unique_id=130292821 instance=ExtResource("3_4u8by")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 2)
+surface_material_override/0 = null
 
 [node name="parede baixa4" parent="." unique_id=1035387743 instance=ExtResource("4_tm2qs")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, 0)
@@ -340,8 +395,14 @@ light_energy = 0.8
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.917649, 0.07451725, 0.4532559)
 script = SubResource("GDScript_q76x3")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=38256329]
-transform = Transform3D(0.054078847, -0.9985367, -4.364743e-08, 0, -4.3711392e-08, 1, -0.9985367, -0.054078847, -2.3638616e-09, -13.440607, 8.483808, -1.6661735)
+[node name="SpringArm3D" type="SpringArm3D" parent="player" unique_id=1700767389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_05nus")
+spring_length = 3.0
+margin = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="player/SpringArm3D" unique_id=38256329]
+transform = Transform3D(-0.9914449, -0.020418758, -0.1289191, 0, 0.98768836, -0.1564343, 0.13052608, -0.155096, -0.97923857, 0.22200012, 1.083, -0.30000043)
 current = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=802380904]
