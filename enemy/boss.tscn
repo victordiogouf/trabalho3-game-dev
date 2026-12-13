@@ -13,7 +13,7 @@ radius = 0.28027344
 height = 1.3588867
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n3pxx"]
-radius = 0.28027344
+radius = 0.4580078
 height = 1.3588867
 
 [node name="boss" type="CharacterBody3D" unique_id=1735615875]

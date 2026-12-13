@@ -166,7 +166,9 @@ enum Direction {
 	right
 }
 
-var last_scene: Node
+var last_player_pos: Vector3
+var last_scene: bool = false
+var returning_from_battle: bool = false
 
 var collided_enemy: Enemy = create_boss(30, 40)
 var player: Player = create_player()

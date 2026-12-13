@@ -12,19 +12,19 @@
 [ext_resource type="AnimationLibrary" uid="uid://dnubix8d874s7" path="res://player/assets/Walking.fbx" id="9_op7ga"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vu3ll"]
-radius = 0.7104492
-height = 1.4208984
+radius = 0.17578125
+height = 1.2302246
 
 [node name="player" type="CharacterBody3D" unique_id=1030031460]
 script = ExtResource("1_8t03j")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=718835735]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6036377, 0.13230681)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6220703, 0.07637328)
 shape = SubResource("CapsuleShape3D_vu3ll")
 
 [node name="T-Pose" parent="." unique_id=471681211 instance=ExtResource("1_b26j0")]
 
-[node name="Skeleton3D" parent="T-Pose" index="1" unique_id=782797815]
+[node name="Skeleton3D" parent="T-Pose" index="1" unique_id=177740759]
 bones/0/position = Vector3(0.00030114176, 0.65219027, -0.005471391)
 bones/0/rotation = Quaternion(-0.019469475, -0.13612527, -0.009226786, 0.99045736)
 bones/1/rotation = Quaternion(-0.020954512, 0.023844505, -0.0019549816, 0.99949414)
@@ -60,7 +60,7 @@ bones/31/rotation = Quaternion(0.31954262, 0.007961515, -0.0026845858, 0.9475347
 [node name="pistola" parent="T-Pose/Skeleton3D/BoneAttachment3D" unique_id=365497117 instance=ExtResource("2_n7ghd")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.042141102, 0.9027941, 0.42463964)
 
-[node name="AnimationPlayer" parent="T-Pose" index="2" unique_id=1290887327]
+[node name="AnimationPlayer" parent="T-Pose" index="2" unique_id=418328728]
 "libraries/Crouched Walking" = ExtResource("3_nvl01")
 "libraries/Crouching Idle" = ExtResource("4_ivps1")
 libraries/Dying = ExtResource("5_urp6f")

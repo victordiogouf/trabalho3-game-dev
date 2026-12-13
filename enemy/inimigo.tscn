@@ -12,7 +12,7 @@ radius = 0.23583984
 height = 1.2491455
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r1b0r"]
-radius = 0.23583984
+radius = 0.29833984
 height = 1.2491455
 
 [node name="inimigo" type="CharacterBody3D" unique_id=1573350621]

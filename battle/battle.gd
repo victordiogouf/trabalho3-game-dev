@@ -3,6 +3,8 @@ extends Node
 var playerturn:bool
 var enemyturn:bool
 
+var win = false
+
 @onready var skill_1: Button = $ui/PanelContainer/MarginContainer/Attack/Skill1
 @onready var skill_2: Button = $ui/PanelContainer/MarginContainer/Attack/Skill2
 @onready var skill_3: Button = $ui/PanelContainer/MarginContainer/Attack/Skill3
@@ -55,13 +57,23 @@ func _ready() -> void:
 		$ui/Info.text="Player Turn"
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if win:
+		return
 	if GameState.player.mp<=0:
 		GameState.player.mp = 0
 	update_label(true)
 	update_label(false)
 	if GameState.collided_enemy.hp <= 0:
+		win = true
 		if GameState.last_scene:
-			get_tree().change_scene_to_node(GameState.last_scene)
+			GameState.returning_from_battle = true
+			var r = GameState.collided_enemy.defeat_reward()
+			GameState.player.level += r
+			GameState.player.hp = GameState.player.max_hp()
+			GameState.player.mp = GameState.player.max_mp()
+			$ui/Info.text = "Player Ganhou! Reward: " + str(r) + " levels"
+			await get_tree().create_timer(3).timeout
+			get_tree().change_scene_to_file("res://main/fase.tscn")
 		else:
 			$ui/Info.text = "Player ganhou!"
 		return

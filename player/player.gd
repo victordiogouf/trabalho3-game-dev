@@ -2,8 +2,13 @@ extends CharacterBody3D
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
+@export var disable_movement := false
+func _ready() -> void:
+	add_to_group("player")
 
 func _physics_process(delta: float) -> void:
+	if disable_movement:
+		return
 	if Input.is_action_pressed("ui_up"):
 		print("SETA PARA CIMA")
 		velocity.z = SPEED
