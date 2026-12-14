@@ -55,3 +55,12 @@ func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		#Enemy collided with player
 		collision_with_player.emit(self)
+
+@export var health: float = 100.0
+
+
+func take_damage(amount: float) -> void:
+	health -= amount
+
+	if health <= 0.0:
+		queue_free()

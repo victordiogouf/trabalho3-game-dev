@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dry2v6458q0fg" path="res://player/player.tscn" id="7_tm2qs"]
 [ext_resource type="PackedScene" uid="uid://cu8gdeh5lxhm" path="res://enemy/boss.tscn" id="8_4cmce"]
 [ext_resource type="AudioStream" uid="uid://csmwoh4gew03c" path="res://escaletagd-converted.mp3" id="10_85bbm"]
+[ext_resource type="PackedScene" uid="uid://cofb8pvk0nxkj" path="res://granada.tscn" id="12_alhnd"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_kej8o"]
 vertices = PackedVector3Array(-1.25, 0.45, 1.5, -1, 0.45, 1.25, -1, 0.45, -1.25, -1.25, 0.45, -4, -17.5, 0.45, -5.5, -17.5, 0.45, 1.5, -1, 0.45, -1.75, -1.25, 0.45, -5.5, 4.25, 0.45, -4, 4.75, 0.45, -4, 7, 0.45, -4.25, 7, 0.45, -1.25, 7, 0.45, 1.25, 7.25, 0.45, 1.5, 1.25, 0.45, -4, 7, 0.45, -1.75, 1.75, 0.45, -4, 13.5, 0.45, -5.5, 13.5, 0.45, 1.5, 4.75, 0.45, -2, 4, 0.45, -1.75, 2, 0.45, 1.25, 1.75, 0.45, -1, 1.25, 0.45, -1, 1, 0.45, 1.25, 1, 0.45, -1.75, 4.25, 0.45, 1, 4.75, 0.45, 1, 4.75, 0.45, -1, 4, 0.45, -1.25, 2, 0.45, -1.75, -0.25, 1.95, -3.25, -0.25, 1.95, -2.75, 0.25, 1.95, -2.75, 0.25, 1.95, -3.25, 2.75, 1.95, -3.25, 2.75, 1.95, -2.75, 3.25, 1.95, -2.75, 3.25, 1.95, -3.25, 5.75, 1.95, -3.25, 5.75, 1.95, -2.75, 6.25, 1.95, -2.75, 6.25, 1.95, -3.25, -0.25, 1.95, -0.25, -0.25, 1.95, 0.25, 0.25, 1.95, 0.25, 0.25, 1.95, -0.25, 2.75, 1.95, -0.25, 2.75, 1.95, 0.25, 3.25, 1.95, 0.25, 3.25, 1.95, -0.25, 5.75, 1.95, -0.25, 5.75, 1.95, 0.25, 6.25, 1.95, 0.25, 6.25, 1.95, -0.25)
@@ -30,9 +31,21 @@ var camera_rotation_x = 0.0
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
-	
+@export var grenade_scene: PackedScene
+@onready var throw_point: Marker3D = $SpringArm3D/Camera3D/ThrowPoint
+@export var health: float = 100.0
+
+
+func take_damage(amount: float) -> void:
+	health -= amount
+
+	if health <= 0.0:
+		get_tree().call_deferred(\"change_scene_to_file\", \"res://ui/death/tela_morte.tscn\")
+
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed(\"throw_grenade\"):
+		throw_grenade()
 	var input_dir := Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\")
 
 	var direction := (transform.basis * Vector3(-input_dir.x, 0, -input_dir.y)).normalized()
@@ -60,6 +73,31 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_pressed(\"ui_cancel\"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func throw_grenade() -> void:
+	if grenade_scene == null:
+		push_warning(\"A cena da granada não foi atribuída.\")
+		return
+
+	var grenade := grenade_scene.instantiate() as RigidBody3D
+
+	if grenade == null:
+		push_error(\"A raiz da cena da granada precisa ser RigidBody3D.\")
+		return
+
+	get_tree().current_scene.add_child(grenade)
+
+	grenade.global_transform = throw_point.global_transform
+
+	grenade.add_collision_exception_with(self)
+
+	var throw_direction := -camera.global_transform.basis.z.normalized()
+
+	grenade.apply_central_impulse(
+		throw_direction * 10.0 + Vector3.UP * 2.0
+	)
+
+	grenade.apply_torque_impulse(Vector3(1.0, 0.7, 0.4))
 "
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_05nus"]
@@ -354,6 +392,8 @@ light_energy = 0.8
 [node name="player" parent="." unique_id=1030031460 instance=ExtResource("7_tm2qs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.917649, 0.07451725, 0.4532559)
 script = SubResource("GDScript_q76x3")
+grenade_scene = ExtResource("12_alhnd")
+health = 100.0
 
 [node name="SpringArm3D" type="SpringArm3D" parent="player" unique_id=1700767389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -364,6 +404,9 @@ margin = 0.2
 [node name="Camera3D" type="Camera3D" parent="player/SpringArm3D" unique_id=38256329]
 transform = Transform3D(-0.9914449, -0.020418758, -0.1289191, 0, 0.98768836, -0.1564343, 0.13052608, -0.155096, -0.97923857, 0.22200012, 1.083, -0.30000043)
 current = true
+
+[node name="ThrowPoint" type="Marker3D" parent="player/SpringArm3D/Camera3D" unique_id=786370454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.2, -0.7)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=802380904]
 stream = ExtResource("10_85bbm")

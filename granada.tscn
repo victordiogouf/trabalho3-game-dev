@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cofb8pvk0nxkj"]
+
+[ext_resource type="PackedScene" uid="uid://dl0kty6wck7co" path="res://granada/granada.blend" id="1_4d17a"]
+[ext_resource type="Script" uid="uid://cay6xm00xb45m" path="res://granada.gd" id="1_7qm7j"]
+[ext_resource type="PackedScene" uid="uid://dpnhbbc5l7aii" path="res://explosion.tscn" id="2_cciox"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8i16d"]
+friction = 0.65
+bounce = 0.45
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kwwsi"]
+radius = 0.55
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_i05y0"]
+radius = 5.0
+
+[node name="Granada" type="RigidBody3D" unique_id=241529357]
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_8i16d")
+continuous_cd = true
+linear_damp = 0.05
+script = ExtResource("1_7qm7j")
+explosion_scene = ExtResource("2_cciox")
+
+[node name="granada" parent="." unique_id=2007654636 instance=ExtResource("1_4d17a")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1995748853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_kwwsi")
+debug_color = Color(1, 0, 1, 0.41960785)
+
+[node name="ExplosionArea" type="Area3D" parent="." unique_id=1959864239]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExplosionArea" unique_id=841899379]
+shape = SubResource("SphereShape3D_i05y0")
+debug_color = Color(0, 0.63686293, 0.40350896, 0.41960785)
+
+[node name="FuseTimer" type="Timer" parent="." unique_id=1072710127]
+process_callback = 0
+wait_time = 3.0
+one_shot = true

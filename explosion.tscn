@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dpnhbbc5l7aii"]
+
+[ext_resource type="Script" uid="uid://bi2aodhmvhekh" path="res://explosion.gd" id="1_q7epf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8i16d"]
+transparency = 1
+albedo_color = Color(1, 0.26666668, 0.078431375, 1)
+emission_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_kwwsi"]
+material = SubResource("StandardMaterial3D_8i16d")
+
+[node name="ExplosionArea" type="Node3D" unique_id=1525760371]
+script = ExtResource("1_q7epf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1460527489]
+mesh = SubResource("SphereMesh_kwwsi")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1910743812]
+light_energy = 16.0
