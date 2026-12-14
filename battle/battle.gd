@@ -80,9 +80,15 @@ func _process(delta: float) -> void:
 			$ui/Info.text = "Player Ganhou! Reward: " + str(r) + " levels"
 			
 			await get_tree().create_timer(7).timeout
-			get_tree().change_scene_to_file("res://main/fase.tscn")
+			if GameState.collided_enemy.name == "Boss":
+				get_tree().change_scene_to_file("res://ui/credits/créditos.tscn")
+			else:
+				get_tree().change_scene_to_file("res://main/fase.tscn")
 		else:
 			$ui/Info.text = "Player ganhou!"
+			await get_tree().create_timer(7).timeout
+			if GameState.collided_enemy.name == "Boss":
+				get_tree().change_scene_to_file("res://ui/credits/créditos.tscn")
 		return
 	if GameState.player.hp<=0:
 		win = true

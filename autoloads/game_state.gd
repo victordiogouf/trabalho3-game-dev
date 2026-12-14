@@ -170,6 +170,6 @@ var last_player_pos: Vector3
 var last_scene: bool = false
 var returning_from_battle: bool = false
 
-#var collided_enemy: Enemy = create_boss(30, 40)
-var collided_enemy: Enemy = create_inimigo(20, 40)
+var collided_enemy: Enemy = create_boss(30, 40)
+#var collided_enemy: Enemy = create_inimigo(20, 40)
 var player: Player = create_player()
